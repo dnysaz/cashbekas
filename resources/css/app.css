@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Prevent iOS auto-zoom on form inputs (iOS only zooms when font-size < 16px) */
+input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]),
+textarea,
+select {
+    font-size: 16px !important;
+}
+
+/* Prevent text size adjustment on orientation change (iOS Safari) */
+html {
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+}
+
+/* Hide scrollbar for horizontal scroll containers */
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Toast notification slide-in animation */
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-1rem) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.animate-slide-down {
+    animation: slide-down 0.3s ease-out;
+}
+
+/* Skeleton shimmer animation — sweeping shine across the card */
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+.animate-shimmer {
+    animation: shimmer 1.5s infinite;
+}
+
+/* 3D card transform utilities */
+.preserve-3d {
+    transform-style: preserve-3d;
+}
+
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+/* Combined 3D tilt on hover — rotateY + rotateX together */
+.group:hover .group-hover\:rotate-y-\[-5deg\].group-hover\:rotate-x-\[3deg\] {
+    transform: rotateY(-5deg) rotateX(3deg);
+}
